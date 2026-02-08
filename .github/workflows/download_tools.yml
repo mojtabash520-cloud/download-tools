@@ -1,0 +1,23 @@
+name: 📥 Download CanvasKit Tool
+
+on:
+  workflow_dispatch: # این یعنی فقط وقتی دکمه‌اش را زدی اجرا شود
+
+jobs:
+  download-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Folder
+        run: mkdir -p canvaskit
+
+      - name: Download CanvasKit JS
+        run: wget https://unpkg.com/canvaskit-wasm@0.39.1/bin/canvaskit.js -O canvaskit/canvaskit.js
+
+      - name: Download CanvasKit WASM
+        run: wget https://unpkg.com/canvaskit-wasm@0.39.1/bin/canvaskit.wasm -O canvaskit/canvaskit.wasm
+
+      - name: Zip and Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: canvaskit-files
+          path: canvaskit/
